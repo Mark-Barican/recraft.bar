@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Recraft — Landing Site
 
-## Getting Started
+A moody, cinematic landing page for **Recraft**, an intimate cocktail bar set inside a
+converted vintage house. Built to match the speakeasy aesthetic: warm amber light,
+inky shadows, aged wood and brick, soft film grain.
 
-First, run the development server:
+Instagram: [@recraft.bar](https://www.instagram.com/recraft.bar/)
+
+## Tech stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS v4** — moody palette defined in `app/globals.css`
+- **Framer Motion** — staggered text reveal, scroll reveals, flickering Edison bulbs
+- **Lenis** — smooth scrolling (`components/smooth-scroll.tsx`)
+- **lucide-react** — icons
+- **next/font** — Cormorant Garamond (display) + Inter (body)
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # already done
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Almost everything lives in **`lib/site.ts`** — name, tagline, Instagram link,
+email/phone, address, hours, cocktail list, gallery captions, and the marquee words.
+Update the `TODO` placeholders (address, phone, hours) with the bar's real details.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Add real photos
 
-## Learn More
+The gallery and feature images use a styled placeholder (`components/ui/photo-frame.tsx`).
+To use real shots:
 
-To learn more about Next.js, take a look at the following resources:
+1. Drop images into the `public/` folder (e.g. `public/photos/interior.jpg`).
+2. Pass the path via the `src` prop, e.g.
+   `<PhotoFrame src="/photos/interior.jpg" title="..." caption="..." />`
+   in `components/gallery.tsx`, `story.tsx`, and `visit.tsx`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The component already wires up `next/image` with `fill` + hover zoom when `src` is set.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
+```
+app/
+  layout.tsx      fonts, metadata, smooth scroll, film-grain overlay
+  page.tsx        section composition
+  globals.css     palette, grain, glow, flicker/float/marquee animations
+components/
+  navbar.tsx      sticky nav + animated mobile menu
+  hero.tsx        full-screen animated hero
+  marquee.tsx     infinite scrolling word strip
+  story.tsx       "A house, not a bar"
+  cocktails.tsx   signature serves grid
+  gallery.tsx     photo wall
+  visit.tsx       hours, address, reserve CTA
+  footer.tsx
+  reveal.tsx      scroll-reveal helpers
+  ui/             cta-button, photo-frame, instagram-icon
+lib/site.ts       all editable content
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub and import on [Vercel](https://vercel.com/new) — zero config for Next.js.

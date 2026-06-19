@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Dark-luxury / neo-luxury palette (token names kept stable) */
+  --color-ink: #060606;        /* base near-black */
+  --color-ink-soft: #0d0d0d;   /* panels */
+  --color-ink-raise: #161616;  /* raised cards */
+  --color-line: #242424;       /* hairlines */
+  --color-ember: #c9b18a;       /* champagne accent */
+  --color-ember-bright: #e7d6b3;
+  --color-ember-deep: #9c815a;
+  --color-brick: #5a534c;
+  --color-cream: #f4f1ea;       /* platinum (primary text/headings) */
+  --color-sand: #b7b2a8;        /* silver (body) */
+  --color-muted: #7a766f;       /* muted */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--ff-body);
+  --font-display: var(--ff-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink);
+  color: var(--color-sand);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga";
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-ember);
+  color: var(--color-ink);
+}
+
+/* Slim scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-raise);
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ember-deep);
+}
+
+/* ---- Atmosphere helpers ---- */
+
+/* Fixed film-grain overlay for a 35mm look */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Soft champagne bloom */
+.glow-amber {
+  background: radial-gradient(
+    closest-side,
+    rgba(201, 177, 138, 0.22),
+    rgba(201, 177, 138, 0.06) 55%,
+    transparent 78%
+  );
+}
+
+/* Edge vignette */
+.vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 38%,
+    transparent 36%,
+    rgba(0, 0, 0, 0.55) 82%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+}
+
+.text-shadow-soft {
+  text-shadow: 0 2px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Infinite marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 44s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
